@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= planet.name %></title>
+<link rel="stylesheet" href="/css/style.css" />.</head>
+<body>
+    <div class="planet">
+       <h1><%= planet.name %></h1>
+       <a class="home-btn" href="/">Home</a>
+    <% if (planet.isHabitable) { %>
+        <p>This planet is habitable</p>
+    <% } else { %>
+        <p>This planet is NOT habitable</p>
+    <% } %>
+    <form action="/planets/<%= planet._id %>?_method=DELETE" method="POST">
+        <button class="delete-button" type="submit">Delete <%= planet.name %></button>
+    </form> 
+    </div>
+    <a class="planets-index-link" href="/planets/">
+        <div class="index-link-text">
+            Back to Planets
+        </div>
+    </a>
+    <a class="edit-link" href="/planets/<%= planet._id %>/edit">Edit</a>
+</body>
+</html>

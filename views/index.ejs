@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planets</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+        <div class="nebula"></div>
+        <h1>Planets</h1>
+        <a class="home-btn" href="/">Home</a>
+        <a class="add-planet" href="/planets/new">Add New Planet</a>
+        <div class="planet-list">
+            <ul>
+                <% if (planets && planets.length) { %>
+                    <% planets.forEach(planet => { %>
+                        <li class="planet-cards">
+                            <a class="planet-index-link" href="/planets/<%= planet._id %>" style="color: white;">
+                                <strong style="color: white;"><%= planet.name %></strong><br>
+                                <% if (planet.isHabitable) { %>
+                                    <span>🌎 Habitable</span><br>
+                                <% } %>
+                                <% if (planet.hasRings) { %>
+                                    <span>🪐 Has Rings</span><br>
+                                <% } %>
+                                <% if (planet.distanceFromSun) { %>
+                                    <span>☀️ <%= planet.distanceFromSun %>M km from Sun</span><br>
+                                <% } %>
+                                <% if (planet.description) { %>
+                                    <span><%= planet.description %></span>
+                                <% } %>
+                            </a>
+                        </li>
+                    <% }) %>
+                <% } else { %>
+                    <li>No planets found.</li>
+                <% } %>
+            </ul>
+        </div>
+</body>
+</html>

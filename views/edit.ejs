@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Planet</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+    <h1>Edit Planet</h1>
+    <form action="/planets/<%= planet._id %>?_method=PUT" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" value="<%= planet.name %>">
+
+        <div class="checkbox-div">
+            <label for="isHabitable">Habitable?</label>
+            <input type="checkbox" name="isHabitable" id="isHabitable" <%= planet.isHabitable ? 'checked' : '' %>>
+        </div>
+
+        <button type="submit">Update Planet</button>
+    </form>
+    <a href="/planets/">Back to Planets</a>
+</body>
+</html>
